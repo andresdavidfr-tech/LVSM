@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MessageCircle, X, Send, Camera } from 'lucide-react';
+import { MessageCircle, X, Send, Camera, ChevronDown } from 'lucide-react';
 import { wa } from '../../lib/whatsapp';
 import { track } from '../../lib/analytics';
 import {
@@ -85,19 +85,20 @@ export function FlorChat() {
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             role="dialog"
             aria-label="Chat con Flor de LVSM"
-            className="fixed z-[90] bottom-0 right-0 sm:bottom-28 sm:right-8 w-full sm:w-[380px] h-[85vh] sm:h-[560px] bg-brand-paper sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-brand-ink/10"
+            style={{ transformOrigin: 'bottom right' }}
+            className="fixed z-[90] bottom-20 right-3 sm:bottom-28 sm:right-8 w-[min(340px,calc(100vw-1.5rem))] sm:w-[380px] h-[min(460px,calc(100dvh-7rem))] sm:h-[560px] bg-brand-paper rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-brand-ink/10"
           >
-            <div className="bg-brand-ink text-brand-paper px-5 py-4 flex items-center justify-between">
+            <div className="bg-brand-ink text-brand-paper px-4 py-3 sm:px-5 sm:py-4 flex items-center justify-between">
               <div>
-                <p className="font-serif text-xl leading-tight">Flor de LVSM</p>
-                <p className="text-xs opacity-70">Asistente virtual · responde al instante</p>
+                <p className="font-serif text-lg sm:text-xl leading-tight">Flor de LVSM</p>
+                <p className="text-xs opacity-70">Asistente virtual<span className="hidden sm:inline"> · responde al instante</span></p>
               </div>
-              <button onClick={() => setAbierto(false)} aria-label="Cerrar chat" className="p-2 rounded-full hover:bg-white/10">
-                <X size={22} />
+              <button onClick={() => setAbierto(false)} aria-label="Minimizar chat" className="p-2 rounded-full hover:bg-white/10">
+                <ChevronDown size={22} />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4 sm:py-4 space-y-3">
               {mensajes.map((m, i) => (
                 <div key={i} className={m.de === 'cliente' ? 'flex justify-end' : 'flex justify-start'}>
                   <div
@@ -182,11 +183,9 @@ export function FlorChat() {
           if (!abierto) track('flor_chat_open');
         }}
         aria-label={abierto ? 'Cerrar chat con Flor' : 'Chatear con Flor de LVSM'}
-        className={`fixed bottom-8 right-8 z-[95] bg-brand-ink text-brand-paper p-4 rounded-full shadow-2xl hover:scale-110 transition-transform ${
-          abierto ? 'hidden sm:block' : ''
-        }`}
+        className="fixed bottom-4 right-3 sm:bottom-8 sm:right-8 z-[95] bg-brand-ink text-brand-paper p-3 sm:p-4 rounded-full shadow-2xl hover:scale-110 transition-transform"
       >
-        {abierto ? <X size={32} /> : <MessageCircle size={32} />}
+        {abierto ? <X className="w-6 h-6 sm:w-8 sm:h-8" /> : <MessageCircle className="w-6 h-6 sm:w-8 sm:h-8" />}
       </button>
     </>
   );
