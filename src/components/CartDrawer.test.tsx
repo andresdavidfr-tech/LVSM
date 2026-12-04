@@ -48,7 +48,12 @@ describe('CartDrawer', () => {
     fireEvent.click(screen.getByText('abrir'));
     fireEvent.click(screen.getByLabelText(/Transferencia bancaria/));
     fireEvent.click(screen.getByLabelText(/Entiendo que el envío/));
-    fireEvent.change(screen.getByLabelText('Tu nombre'), { target: { value: 'Ana' } });
+    const fill = (label: RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    fill(/Nombre completo/, 'Ana Pérez');
+    fill(/^DNI/, '30123456');
+    fill(/^Mail/, 'ana@mail.com');
+    fill(/^Dirección/, 'Av. Santa Fe 1234, CABA, Buenos Aires');
+    fill(/^Celular/, '1155551234');
     fireEvent.click(screen.getByText('Avanzar y coordinar envío'));
     expect(openSpy).toHaveBeenCalledTimes(1);
     expect(decodeURIComponent(String(openSpy.mock.calls[0][0]))).toContain('Transferencia bancaria');

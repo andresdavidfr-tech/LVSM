@@ -8,24 +8,43 @@ import { PriceTag } from './product/PriceTag';
 import { resolveImage } from '../lib/images';
 import { track } from '../lib/analytics';
 import { wa } from '../lib/whatsapp';
-import { PAYMENT_METHODS, buildOrderMessage, cartTotalLabel, type PaymentMethodId } from '../lib/cart';
+import { PAYMENT_METHODS, EMPTY_CUSTOMER, buildOrderMessage, cartTotalLabel, validateCustomer, type Customer, type PaymentMethodId } from '../lib/cart';
 import { SHIPPING_POLICY_POINTS } from '../data/shippingPolicy';
+
+const FIELDS: {
+  key: keyof Customer;
+  label: string;
+  type: string;
+  inputMode?: 'numeric' | 'tel' | 'email' | 'text';
+  autoComplete: string;
+}[] = [
+  { key: 'name', label: 'Nombre completo', type: 'text', autoComplete: 'name' },
+  { key: 'dni', label: 'DNI', type: 'text', inputMode: 'numeric', autoComplete: 'off' },
+  { key: 'email', label: 'Mail', type: 'email', inputMode: 'email', autoComplete: 'email' },
+  { key: 'address', label: 'Dirección (calle, número, localidad y provincia)', type: 'text', autoComplete: 'street-address' },
+  { key: 'phone', label: 'Celular (con código de área)', type: 'tel', inputMode: 'tel', autoComplete: 'tel' },
+];
 
 export function CartDrawer() {
   const { items, remove, clear, isOpen, close } = useCart();
   const [payment, setPayment] = useState<PaymentMethodId | null>(null);
-  const [name, setName] = useState('');
+  // Datos personales: solo viven en memoria y viajan en el mensaje de WhatsApp; no se guardan en el navegador.
+  const [customer, setCustomer] = useState<Customer>(EMPTY_CUSTOMER);
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState('');
 
   const advance = () => {
     if (!payment) return setError('Elegí un medio de pago: transferencia o efectivo.');
-    if (name.trim().length < 2) return setError('Ingresá tu nombre para armar el pedido.');
+    const invalid = validateCustomer(customer);
+    if (invalid) return setError(invalid);
     if (!agree) return setError('Confirmá que el envío se acuerda según las políticas de envío.');
     setError('');
     track('begin_checkout', { items: items.length, payment });
-    window.open(wa(buildOrderMessage({ products: items, paymentMethod: payment, name })), '_blank', 'noopener,noreferrer');
+    window.open(wa(buildOrderMessage({ products: items, paymentMethod: payment, customer })), '_blank', 'noopener,noreferrer');
     clear();
+    setCustomer(EMPTY_CUSTOMER);
+    setPayment(null);
+    setAgree(false);
     close();
   };
 
@@ -122,16 +141,24 @@ export function CartDrawer() {
                     </label>
                   </div>
 
-                  <div>
-                    <label htmlFor="cart-name" className="text-xs uppercase tracking-widest font-bold block mb-2">Tu nombre</label>
-                    <input
-                      id="cart-name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-full border border-brand-ink/20 bg-white px-5 py-3 text-brand-ink"
-                      autoComplete="name"
-                    />
-                  </div>
+                  <fieldset className="space-y-3">
+                    <legend className="text-xs uppercase tracking-widest font-bold mb-1">Tus datos</legend>
+                    {FIELDS.map((f) => (
+                      <div key={f.key}>
+                        <label htmlFor={`cart-${f.key}`} className="text-xs text-brand-ink/70 block mb-1">{f.label}</label>
+                        <input
+                          id={`cart-${f.key}`}
+                          type={f.type}
+                          inputMode={f.inputMode}
+                          autoComplete={f.autoComplete}
+                          value={customer[f.key]}
+                          onChange={(e) => setCustomer({ ...customer, [f.key]: e.target.value })}
+                          className="w-full rounded-full border border-brand-ink/20 bg-white px-5 py-3 text-brand-ink"
+                        />
+                      </div>
+                    ))}
+                    <p className="text-xs text-brand-ink/50">Usamos estos datos solo para coordinar tu compra y el envío.</p>
+                  </fieldset>
                 </>
               )}
             </div>
