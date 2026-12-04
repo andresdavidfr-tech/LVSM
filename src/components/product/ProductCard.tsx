@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Heart, ImageOff, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Heart, ImageOff, MessageCircle, ShieldCheck, ShoppingBag } from 'lucide-react';
 import type { Product } from '../../data/products';
 import { SmartImage } from '../ui/SmartImage';
 import { ConditionBadge } from './ConditionBadge';
 import { PriceTag } from './PriceTag';
 import { useWishlist } from '../../hooks/useWishlist';
+import { useCart } from '../../hooks/useCart';
 import { waProduct } from '../../lib/whatsapp';
 import { resolveImage, isPlaceholderImage } from '../../lib/images';
 import { track } from '../../lib/analytics';
@@ -13,6 +14,8 @@ import { track } from '../../lib/analytics';
 export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const { has, toggle } = useWishlist();
   const wished = has(product.id);
+  const cart = useCart();
+  const inCart = cart.has(product.id);
   const to = `/producto/${product.slug}`;
 
   return (
@@ -72,6 +75,12 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           Consultar <MessageCircle size={14} />
         </a>
       </div>
+      <button
+        onClick={() => (inCart ? cart.open() : cart.add(product))}
+        className="mt-3 w-full border border-brand-ink rounded-full py-2 text-xs uppercase tracking-widest inline-flex items-center justify-center gap-2 hover:bg-brand-ink hover:text-brand-paper transition-colors"
+      >
+        <ShoppingBag size={14} /> {inCart ? 'Ver en el carrito' : 'Agregar al carrito'}
+      </button>
     </motion.div>
   );
 }

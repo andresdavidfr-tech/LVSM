@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { WishlistProvider } from '../../hooks/useWishlist';
+import { CartProvider } from '../../hooks/useCart';
 import { ProductDetail } from './ProductDetail';
 import { STATIC_PRODUCTS } from '../../data/products';
 
@@ -10,9 +11,11 @@ function renderAt(route: string) {
   return render(
     <MemoryRouter initialEntries={[route]}>
       <WishlistProvider>
+      <CartProvider>
         <Routes>
           <Route path="/producto/:slug" element={<ProductDetail />} />
         </Routes>
+      </CartProvider>
       </WishlistProvider>
     </MemoryRouter>,
   );

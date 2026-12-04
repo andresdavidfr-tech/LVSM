@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, Heart, MessageCircle, Ruler, Package, Tag } from 'lucide-react';
+import { ArrowLeft, Heart, MessageCircle, Ruler, Package, Tag, ShoppingBag } from 'lucide-react';
 import { fetchProduct, type Product } from '../../data/products';
 import { ProductGallery } from '../product/ProductGallery';
 import { ConditionBadge } from '../product/ConditionBadge';
@@ -9,6 +9,7 @@ import { PriceTag } from '../product/PriceTag';
 import { AuthenticityBadge, GuaranteeStrip } from '../trust/Trust';
 import { Skeleton } from '../ui/Skeleton';
 import { useWishlist } from '../../hooks/useWishlist';
+import { useCart } from '../../hooks/useCart';
 import { waProduct } from '../../lib/whatsapp';
 import { track } from '../../lib/analytics';
 
@@ -38,6 +39,7 @@ export function ProductDetail() {
   // null = cargando, undefined = no encontrado
   const [product, setProduct] = useState<Product | null | undefined>(null);
   const { has, toggle } = useWishlist();
+  const cart = useCart();
 
   useEffect(() => {
     let alive = true;
@@ -129,6 +131,12 @@ export function ProductDetail() {
             </dl>
 
             {/* CTAs */}
+            <button
+              onClick={() => (cart.has(product.id) ? cart.open() : (cart.add(product), cart.open()))}
+              className="w-full mb-4 bg-brand-accent text-white px-8 py-4 rounded-full text-sm uppercase tracking-widest hover:bg-brand-ink transition-all inline-flex items-center justify-center gap-3"
+            >
+              <ShoppingBag size={18} /> {cart.has(product.id) ? 'Ver en el carrito' : 'Agregar al carrito'}
+            </button>
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
               <a
                 href={waProduct(product)}

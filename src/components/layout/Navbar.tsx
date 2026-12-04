@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Heart, Menu, X, Instagram } from 'lucide-react';
+import { Heart, Menu, X, Instagram, ShoppingBag } from 'lucide-react';
 import { Logo } from '../Logo';
 import { useWishlist } from '../../hooks/useWishlist';
+import { useCart } from '../../hooks/useCart';
 import { wa } from '../../lib/whatsapp';
 
 const links = [
@@ -17,6 +18,7 @@ const links = [
 export function Navbar({ onOpenWishlist }: { onOpenWishlist: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const { count } = useWishlist();
+  const { count: cartCount, open: openCart } = useCart();
 
   const WishButton = ({ className = '' }: { className?: string }) => (
     <button onClick={onOpenWishlist} aria-label="Abrir wishlist" className={`relative p-2 hover:text-brand-gold transition-colors ${className}`}>
@@ -24,6 +26,17 @@ export function Navbar({ onOpenWishlist }: { onOpenWishlist: () => void }) {
       {count > 0 && (
         <span className="absolute -top-1 -right-1 bg-brand-accent text-white text-[0.5rem] w-4 h-4 rounded-full flex items-center justify-center font-bold">
           {count}
+        </span>
+      )}
+    </button>
+  );
+
+  const CartButton = ({ className = '' }: { className?: string }) => (
+    <button onClick={openCart} aria-label="Abrir carrito" className={`relative p-2 hover:text-brand-gold transition-colors ${className}`}>
+      <ShoppingBag size={20} />
+      {cartCount > 0 && (
+        <span className="absolute -top-1 -right-1 bg-brand-accent text-white text-[0.5rem] w-4 h-4 rounded-full flex items-center justify-center font-bold">
+          {cartCount}
         </span>
       )}
     </button>
@@ -44,6 +57,7 @@ export function Navbar({ onOpenWishlist }: { onOpenWishlist: () => void }) {
               </a>
             ))}
             <WishButton />
+            <CartButton />
             <a href="https://instagram.com/lv_sanmiguel" target="_blank" rel="noopener noreferrer" className="p-2 hover:text-brand-gold transition-colors">
               <Instagram size={20} />
             </a>
@@ -59,6 +73,7 @@ export function Navbar({ onOpenWishlist }: { onOpenWishlist: () => void }) {
 
           <div className="md:hidden flex items-center gap-4">
             <WishButton />
+            <CartButton />
             <button onClick={() => setIsOpen(!isOpen)} className="p-2" aria-label="Menú">
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
