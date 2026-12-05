@@ -12,10 +12,6 @@ import {
   type MensajeFlor,
 } from '../../lib/flor';
 
-const BIENVENIDA: MensajeFlor = {
-  de: 'flor',
-  texto: '¡Hola! Soy Flor de LVSM 🌷 ¿En qué te puedo ayudar? Preguntame por piezas en stock, precios, envíos o cómo dejar una pieza en consignación.',
-};
 
 function Texto({ texto }: { texto: string }) {
   return (
@@ -73,7 +69,7 @@ export function FlorChat() {
     if (archivo.current) archivo.current.value = '';
   }
 
-  const mensajes = [BIENVENIDA, ...charla];
+  const mensajes = charla;
 
   return (
     <>
@@ -99,6 +95,11 @@ export function FlorChat() {
             </div>
 
             <div className="flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4 sm:py-4 space-y-3">
+              {mensajes.length === 0 && (
+                <p className="text-center text-sm text-brand-ink/50 px-4 pt-6">
+                  Escribile a Flor tu consulta: piezas en stock, precios, envíos o consignación. Responde igual que por WhatsApp.
+                </p>
+              )}
               {mensajes.map((m, i) => (
                 <div key={i} className={m.de === 'cliente' ? 'flex justify-end' : 'flex justify-start'}>
                   <div
