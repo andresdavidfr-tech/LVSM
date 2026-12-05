@@ -135,6 +135,9 @@ export function CartDrawer() {
                         ))}
                       </ul>
                     )}
+                    <Link to="/envios" onClick={close} className="inline-block mt-2 underline hover:text-brand-accent">
+                      Ver política de envíos completa
+                    </Link>
                     <label className="flex items-start gap-2 mt-3 cursor-pointer">
                       <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1" />
                       <span>Entiendo que el envío se coordina según las políticas de envío.</span>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Instagram, MessageCircle } from 'lucide-react';
 import { Logo } from '../Logo';
 import { wa } from '../../lib/whatsapp';
@@ -29,6 +30,7 @@ export function Footer() {
               <li><a href="/#authenticity" className="hover:text-brand-gold transition-colors">Autenticidad</a></li>
               <li><a href="/#about" className="hover:text-brand-gold transition-colors">Nosotros</a></li>
               <li><a href="/#consignment" className="hover:text-brand-gold transition-colors">Vender</a></li>
+              <li><Link to="/envios" className="hover:text-brand-gold transition-colors">Política de envíos</Link></li>
             </ul>
           </div>
 
