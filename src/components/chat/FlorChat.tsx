@@ -19,7 +19,7 @@ function Texto({ texto }: { texto: string }) {
       {partirLinks(texto).map((p, i) =>
         p.link ? (
           <a key={i} href={p.link} target="_blank" rel="noopener noreferrer" className="underline break-all">
-            {p.link.includes('wa.me') ? 'WhatsApp de LVSM' : p.link.includes('instagram.com') ? '@lv_sanmiguel' : p.texto}
+            {p.link.includes('wa.me') ? 'WhatsApp de LVSM' : p.link.includes('instagram.com/s/') || p.link.includes('/highlights/') ? 'Historias EN STOCK!' : p.link.includes('instagram.com') ? '@lv_sanmiguel' : p.texto}
           </a>
         ) : (
           <span key={i}>{p.texto}</span>
