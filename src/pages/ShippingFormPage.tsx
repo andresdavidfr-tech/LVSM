@@ -61,8 +61,7 @@ export function ShippingFormPage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-32">
       <h1 className="text-4xl md:text-5xl font-serif mb-6">Datos de envío</h1>
       <p className="text-brand-ink/70 leading-relaxed mb-12">
-        Completá tus datos para que preparemos el envío de tu compra. Tu pieza viaja declarada y con seguro total por su valor.
-        Los campos con * son obligatorios.
+        Completá tus datos para que preparemos el envío de tu compra. Los campos con * son obligatorios.
       </p>
 
       {estado === 'ok' ? (
@@ -70,7 +69,8 @@ export function ShippingFormPage() {
           <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle2 size={40} />
           </div>
-          <h2 className="text-2xl font-serif mb-4">¡Recibimos tus datos!</h2>
+          <h2 className="text-2xl font-serif mb-4">¡Gracias por confiar en LVSM!</h2>
+          <p className="text-lg mb-2">Recibimos tus datos.</p>
           <p className="text-brand-ink/60 mb-8">
             Te vamos a escribir para confirmar el costo y, cuando despachemos, te mandamos el código de seguimiento.
           </p>

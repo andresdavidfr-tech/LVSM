@@ -28,7 +28,7 @@ describe('ShippingFormPage (oculta)', () => {
     llenar(/^Provincia/, 'Buenos Aires');
     llenar(/^Localidad/, 'San Miguel');
     fireEvent.click(screen.getByRole('button', { name: /Enviar datos/ }));
-    await waitFor(() => expect(screen.getByText('¡Recibimos tus datos!')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('¡Gracias por confiar en LVSM!')).toBeTruthy());
     const [url, opts] = fetchMock.mock.calls[0];
     expect(url).toContain('/rest/v1/rpc/envio_formulario');
     const { datos } = JSON.parse(opts.body);
