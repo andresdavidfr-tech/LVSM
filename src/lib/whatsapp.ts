@@ -1,5 +1,5 @@
 // Canal de conversión principal de LVSM (venta personalizada por WhatsApp).
-export const WHATSAPP_PHONE = '5491134041112';
+export const WHATSAPP_PHONE = '5491125489533';
 
 export const wa = (text: string) =>
   `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
