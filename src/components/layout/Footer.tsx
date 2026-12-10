@@ -38,7 +38,7 @@ export function Footer() {
             <h4 className="text-xs uppercase tracking-widest font-bold mb-6">Contacto</h4>
             <ul className="space-y-4 text-sm text-brand-ink/60 font-light">
               <li>Buenos Aires, Argentina</li>
-              <li>WhatsApp: +54 9 11 3404 1112</li>
+              <li>WhatsApp: +54 9 11 2548 9533</li>
               <li>@lv_sanmiguel</li>
             </ul>
           </div>

@@ -41,7 +41,7 @@ export function guardarCharla(charla: MensajeFlor[]): void {
 }
 
 export const RESPUESTA_ERROR =
-  'Uy, no me pude conectar 🙌🏻 Probá de nuevo en un ratito o escribinos por WhatsApp a https://wa.me/5491134041112';
+  'Uy, no me pude conectar 🙌🏻 Probá de nuevo en un ratito o escribinos por WhatsApp a https://wa.me/5491125489533';
 
 export async function preguntarAFlor(
   texto: string,
