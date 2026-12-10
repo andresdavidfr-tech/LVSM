@@ -4,6 +4,7 @@ import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage';
 import { ProductPage } from './pages/ProductPage';
 import { ShippingPage } from './pages/ShippingPage';
+import { ShippingFormPage, SHIPPING_FORM_PATH } from './pages/ShippingFormPage';
 
 export default function App() {
   return (
@@ -13,6 +14,8 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/producto/:slug" element={<ProductPage />} />
           <Route path="/envios" element={<ShippingPage />} />
+          {/* Oculta: sin links en el sitio, solo se comparte el link directo */}
+          <Route path={SHIPPING_FORM_PATH} element={<ShippingFormPage />} />
         </Route>
       </Routes>
       <Analytics />
