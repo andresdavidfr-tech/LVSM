@@ -7,7 +7,7 @@ import { SmartImage } from './ui/SmartImage';
 import { PriceTag } from './product/PriceTag';
 import { resolveImage } from '../lib/images';
 import { track } from '../lib/analytics';
-import { wa } from '../lib/whatsapp';
+import { waVentas } from '../lib/whatsapp';
 import { avisarPedido } from '../lib/pedidoWeb';
 import { PAYMENT_METHODS, EMPTY_CUSTOMER, buildOrderMessage, cartTotalLabel, validateCustomer, type Customer, type PaymentMethodId } from '../lib/cart';
 import { SHIPPING_POLICY_POINTS } from '../data/shippingPolicy';
@@ -42,7 +42,7 @@ export function CartDrawer() {
     setError('');
     track('begin_checkout', { items: items.length, payment });
     avisarPedido(items, payment, customer);
-    window.open(wa(buildOrderMessage({ products: items, paymentMethod: payment, customer })), '_blank', 'noopener,noreferrer');
+    window.open(waVentas(buildOrderMessage({ products: items, paymentMethod: payment, customer })), '_blank', 'noopener,noreferrer');
     clear();
     setCustomer(EMPTY_CUSTOMER);
     setPayment(null);
