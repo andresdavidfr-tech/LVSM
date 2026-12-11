@@ -57,6 +57,7 @@ describe('CartDrawer', () => {
     fill(/^Celular/, '1155551234');
     fireEvent.click(screen.getByText('Avanzar y coordinar envío'));
     expect(openSpy).toHaveBeenCalledTimes(1);
+    expect(String(openSpy.mock.calls[0][0])).toContain('wa.me/5491169577697');
     expect(decodeURIComponent(String(openSpy.mock.calls[0][0]))).toContain('Transferencia bancaria');
     // y avisa el pedido a LVSM (mail) con todos los datos
     const aviso = fetchSpy.mock.calls.find((c) => String(c[0]).includes('/rpc/pedido_web'));
